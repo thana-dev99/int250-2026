@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vue basics for INT250</title>
+<meta name="claude:search" content="Self-study website that teaches the Vue 3 basics to students who already know HTML, CSS, JavaScript and Tailwind. Ten short lessons, each with a live code editor, a preview, a challenge with automatic checking, a hint and a solution, plus a project setup guide and a cheat sheet. A colorful illustrated cafe look: every lesson has its own color and a cup character that reacts to your answers. Also: Vue tutorial, Vue playground, coding course.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Page styles sit in the first layer, so Tailwind utilities in the previews win over them. */
+@layer page, theme, base, components, utilities;
+@layer page {
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#1c1430);--ink:light-dark(#23193a,#f6efff);--soft:light-dark(#62567a,#bfb2d6);--line:light-dark(#e2d8ee,#43345f);--fill:light-dark(#f4edff,#2b2046);--go:#42d392;--goink:light-dark(#0b6b45,#6fe0ae);--dk:#23193a;--hero:light-dark(#ffd23f,#40277a);--sun:light-dark(#ff9b54,#ff7fa8);--bad:light-dark(#b3261e,#ffb1a8);--c:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Onest,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:21px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--goink)}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+td a{white-space:nowrap}
+code{font-size:.9em;overflow-wrap:anywhere}p code,li code,td code{background:var(--fill);padding:1px 5px;border-radius:4px}
+button{font:600 15px/1.2 Onest,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--go);border-color:var(--dk);color:var(--dk);box-shadow:0 3px 0 var(--dk)}button.main:active{transform:translateY(3px);box-shadow:none}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.top{background:var(--dk);color:#fff;position:sticky;top:0;z-index:20}
+.navrow{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
+.navrow>a,#menub{flex:none;display:flex;align-items:center;min-height:46px;color:#fff;background:none;border:0;text-decoration:none;padding:0 18px;border-radius:23px;font:600 17px/1.2 Onest,system-ui,sans-serif}.navrow>a:hover{background:#43345f}.navrow>a[aria-current]{background:#fff;color:var(--dk)}
+#menub{background:var(--c);color:var(--dk);gap:10px;margin-right:auto}#menub::after{content:'';width:9px;height:9px;border:solid var(--dk);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}#menub[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);border-bottom:4px solid var(--dk);box-shadow:0 14px 30px rgb(35 25 58/.28);max-height:calc(100dvh - 66px);overflow-y:auto}
+.menu ol{list-style:none;margin:auto;padding:16px max(5vw,16px) 20px;max-width:calc(1240px + 10vw);display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.menu a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 12px 8px 8px;border-radius:28px;color:var(--ink);text-decoration:none;font-size:18px;font-weight:600}.menu a:hover,.menu a[aria-current]{background:var(--fill)}.menu a[aria-current]{box-shadow:inset 0 0 0 3px var(--c)}
+.menu i{font:700 19px/40px Fredoka,sans-serif;height:40px;text-align:center;border-radius:50%;background:var(--c);color:var(--dk)}.menu small{font-size:15px;font-weight:500;color:var(--soft)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.hero{background:var(--hero);position:relative;overflow:hidden}.hero::before{content:'';position:absolute;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;background:var(--sun);left:-14%;bottom:-46%}.hero .wrap{position:relative}
+.start{display:inline-block;background:light-dark(#23193a,#ffd23f);color:light-dark(#fff,#23193a);font-weight:600;padding:14px 24px;border-radius:26px;text-decoration:none}
+.heroin{display:grid;gap:32px;align-items:center}
+.demo{color:var(--dk)}.awn{display:flex;margin:0 -10px;position:relative;z-index:1}.awn i{flex:1;height:58px;background:#fff;border-radius:0 0 50% 50%/0 0 22px 22px;box-shadow:0 5px 0 rgb(35 25 58/.16)}.awn i:nth-child(odd){background:#ff5d8f}
+.wall{background:#fff3d6;margin-top:-26px;padding:42px 16px 18px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px;min-height:250px;align-content:start}
+.shelf div{border-bottom:9px solid #a9582c;text-align:center}.shelf svg{height:108px;display:block;margin:auto auto -4px}
+.desk{background:var(--dk);color:#fff;padding:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px}.ctl label,.ctl fieldset{font-size:14px;font-weight:600;border:0;margin:0;padding:0}.ctl legend{padding:0 0 6px}
+.ctl input[type=range]{display:block;width:150px;height:44px;margin-top:4px;accent-color:#42d392}
+.ctl button{background:none;color:#fff;border-color:#75649a;padding:0 13px;font-size:14px}.ctl button[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:var(--dk)}
+.cost{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:16px;font-size:15px;font-weight:600}.cost i{display:block;height:22px;border-radius:11px;background:#ff5d8f;transition:width .3s}.cost i.v{background:#42d392}.cost b{font-weight:600}
+.plan{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,214px),1fr));gap:14px}
+.plan a{display:flex;flex-direction:column;height:100%;background:var(--c);color:var(--dk);text-decoration:none;border-radius:20px;padding:16px;position:relative;transition:transform .2s}.plan a:hover{transform:translateY(-5px) rotate(-.6deg)}
+.plan svg{height:104px;align-self:center;margin-bottom:8px}.plan b{font:700 20px/1.15 Fredoka,sans-serif}.plan span{font-size:15px;margin:4px 0 12px}.plan small{font-size:14px;font-weight:600;margin-top:auto}
+.stamp{position:absolute;top:14px;right:12px;border:3px solid var(--dk);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;font:700 14px/1 Fredoka,sans-serif;transform:rotate(12deg);background:#fff}
+.head{background:var(--c);color:var(--dk);padding-block:clamp(20px,3vw,34px) 0}.head .wrap{display:flex;gap:24px;align-items:end;justify-content:space-between}.head .txt{padding-bottom:clamp(18px,3vw,32px)}.head p{margin:10px 0 0;font-size:17px}.head .meta{color:var(--dk);margin:8px 0 0;font-weight:600}.head code{background:rgb(255 255 255/.6)}.head svg{height:clamp(120px,20vw,200px);flex:none;margin-bottom:-14px}
+.mug .eye{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}.mug .steam{animation:steam 3s ease-in-out infinite}
+.pop{animation:pop .45s}.jump{animation:jump .55s 2}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes steam{50%{transform:translateY(-5px);opacity:.45}}@keyframes pop{40%{transform:translateY(-12px) rotate(-5deg)}}@keyframes jump{40%{transform:translateY(-26px) rotate(7deg)}}
+.bit{position:fixed;z-index:50;width:11px;height:16px;border-radius:3px;pointer-events:none}
+.crowd{display:flex;justify-content:center;gap:2vw;height:96px;overflow:hidden;background:var(--bg)}.crowd svg{height:120px;flex:none}
+.meta{color:var(--soft);font-size:15px;margin:8px 0 18px}
+.pts{padding-left:20px;margin:0 0 26px;max-width:72ch}.pts li{margin-bottom:8px}
+.lab{border:3px solid var(--dk);border-radius:20px;overflow:hidden;display:grid}
+.side{display:flex;flex-direction:column}
+.tabs{display:flex;background:var(--dk);overflow-x:auto}.tabs button{flex:none;background:none;border:0;border-radius:0;color:#cbbce6;font-weight:600}.tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 -5px var(--c)}
+.tabs button:focus-visible{outline-offset:-3px}
+.ed{background:#181029;overflow:auto;display:grid;flex:1;max-height:560px;color-scheme:dark}
+.ed pre,.ed textarea{grid-area:1/1;margin:0;padding:16px;border:0;font-size:14px;line-height:1.6;white-space:pre;tab-size:2;letter-spacing:0}
+.ed pre{color:#dce7ee;min-width:100%;width:max-content;pointer-events:none}
+.ed textarea{background:none;color:transparent;caret-color:#fff;resize:none;overflow:hidden;width:100%;height:100%;outline:0}.ed:focus-within{box-shadow:inset 0 0 0 3px var(--go)}
+.ed .s{color:#ffd76e}.ed .t{color:#7ccfff}.ed .k{color:#ff9dc0}.ed .d{color:#5ee6a8}.ed .c{color:#a798c4}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--dk)}.acts button:not(.main){background:none;color:#fff;border-color:#75649a}.acts small{color:#cbbce6;align-self:center;font-size:13px}
+.view{background:#fff;color:#1b2a38;color-scheme:light;border-top:1px solid var(--line)}
+.view>h3{font:600 15px/1.2 Onest,sans-serif;padding:14px 18px;background:var(--c)}
+.out{padding:20px 18px;min-height:240px;position:relative;font-size:16px;line-height:1.5}
+.out *{margin:0;padding:0;border:0 solid #d1d5db;font:inherit;color:inherit;background:none;letter-spacing:inherit}
+.out ol,.out ul{list-style:none}.out button{min-height:0;border-radius:0;text-align:center}.out input{border-width:0}.out p{max-width:none}
+.err{margin:0;padding:14px 18px;background:#fdeceb;color:#8c1d18;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.err:empty{display:none}
+.task{background:var(--fill);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:end}.task code{background:var(--bg)}#pal svg{height:158px;width:143px}.task>div{align-self:center}.task h3{margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.res{margin:16px 0 0;font-weight:600;background:var(--bg);border-radius:14px;padding:12px 16px;width:fit-content}.res:empty{display:none}.res.yes{color:var(--goink)}.res.no{color:var(--bad)}
+.note{margin:14px 0 0}.code{background:#181029;color:#dce7ee;padding:16px;border-radius:10px;font-size:14px;line-height:1.6;overflow-x:auto;margin:0}
+.cb{position:relative;margin:0 0 20px;max-width:860px}.cb button{position:absolute;top:6px;right:6px;background:var(--dk);color:#fff;border-color:#75649a}.cb .code{padding-right:92px}
+.trap{margin-top:28px}.trap h3{margin-bottom:8px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:20px}.pager a{font-weight:600;padding:10px 0}
+.steps{padding-left:22px}.steps>li{margin-bottom:10px}.steps h3{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:18px 0}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px}
+footer{background:var(--dk);color:#ded2f2;font-size:14px}footer p{margin:0}
+[hidden]{display:none!important}
+@media(min-width:900px){.heroin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.lab{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.view{border-top:0;border-left:1px solid var(--line)}}
+@media(max-width:600px){.navrow{gap:2px;padding:8px 10px}.navrow>a,#menub{font-size:15px;padding:0 11px}#menub{gap:8px;padding:0 14px}#menub span{display:none}.menu ol{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:minmax(0,1fr);padding:10px 12px 16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.head svg{height:112px}.head .wrap{gap:8px}.task{grid-template-columns:minmax(0,1fr)}#pal svg{height:120px;width:109px}.plan{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plan a{padding:12px}.plan svg{height:84px}.plan b{font-size:18px}.stamp{width:50px;height:50px;font-size:13px;top:8px;right:8px}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf svg{height:78px;max-width:100%}.shelf{min-height:182px}.crowd svg:nth-child(n+6){display:none}}
+@media(max-width:380px){.navrow{padding-inline:6px;gap:0}.navrow>a{padding:0 8px}#menub{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.cost i,.plan a{transition:none}.plan a:hover{transform:none}}
+}
+</style>
+<style type="text/tailwindcss">
+@layer page, theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+</style>
+</head><body>
+<header class="top"><nav aria-label="Main"><div class="navrow" id="nav"></div><div class="menu" id="menu" hidden></div></nav></header>
+<main id="main">
+<section id="home">
+ <div class="hero band"><div class="wrap heroin">
+  <div><h1>Write a component once, use it everywhere</h1>
+  <p style="margin-top:18px">Every cup in this shop is the same component. Change the pattern or the mood, and the whole shelf follows. In plain HTML, you would edit the cups one by one.</p>
+  <p>You need HTML, CSS, JavaScript and the Tailwind classes from weeks 2 to 7. No Vue experience.</p>
+  <a class="start" href="#sfc">Start lesson 1</a></div>
+  <div class="demo"><div class="awn" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="wall"><div class="shelf" id="shelf"></div></div>
+   <div class="desk"><div class="ctl"><label for="many">Cups: <output id="manyv">8</output><input id="many" type="range" min="2" max="8" value="8"></label>
+   <fieldset><legend>Pattern</legend><span id="pat" class="btns"><button data-v="plain">Plain</button><button data-v="stripes">Stripes</button><button data-v="dots">Dots</button></span></fieldset>
+   <fieldset><legend>Mood</legend><span id="mood" class="btns"><button data-v="happy">Happy</button><button data-v="sleepy">Sleepy</button><button data-v="wow">Surprised</button></span></fieldset></div>
+   <div class="cost" id="cost"></div></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap"><h2>Wake up all ten cups</h2>
+  <p style="margin-top:14px">Each lesson has a sleepy cup. Solve its challenge to wake it up and collect a stamp. <b id="got"></b></p><p>Vue is optional in this course and is not on the final exam. Labs may be submitted in HTML or Vue and are graded with the same criteria. The times are estimates. Plan for 4 to 5 hours in total.</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="meta" style="margin-top:20px">Your code and progress are saved only in this browser. Your instructor cannot see them.</p>
+ </div></div>
+</section>
+<section id="lesson" hidden><div class="head band" id="lhead"></div><div class="band"><div class="wrap" id="lessonin"></div></div></section>
+<section id="setup" style="--c:#6cc7f5" hidden><div class="head band"><div class="wrap"><div class="txt"><h2>Create a real Vue project</h2><p>Do this after lesson 5, before you submit a lab in Vue. About 20 minutes.</p></div><span data-cup="#6cc7f5" data-m="happy"></span></div></div><div class="band"><div class="wrap">
+ <p>The lessons run in the browser, but your labs and term project need a real project. The steps are the same as week 2, with one extra plugin.</p>
+ <ol class="steps" id="steps"></ol>
+ <div class="trap"><h3>If something goes wrong</h3><ul class="pts">
+  <li><b>Vite refuses to start:</b> run <code>node -v</code>. You need Node.js 20.19 or later in the 20 series, or 22.12 or later.</li>
+  <li><b>Tailwind classes do nothing:</b> check that <code>tailwindcss()</code> is in <code>vite.config.js</code>, then restart the dev server.</li>
+  <li><b>The deployed page is blank:</b> check that <code>base: './'</code> is in <code>vite.config.js</code>, then build again.</li></ul></div>
+ <div class="pager"><a href="#project">Back to lesson 10</a><a href="#cheatsheet">Cheat sheet</a></div>
+</div></div></section>
+<section id="cheatsheet" style="--c:#c3e15a" hidden><div class="head band"><div class="wrap"><div class="txt"><h2>Cheat sheet</h2><p>Everything these lessons use, next to the HTML or JavaScript you already know.</p></div><span data-cup="#c3e15a" data-m="wow"></span></div></div><div class="band"><div class="wrap">
+ <table class="stack"><thead><tr><th>You want to</th><th>Plain HTML and JavaScript</th><th>Vue</th><th>Lesson</th></tr></thead><tbody id="cheat"></tbody></table>
+ <h3>Read more in the official docs</h3>
+ <ul class="pts" style="margin-top:12px"><li><a href="https://vuejs.org/tutorial/">Vue interactive tutorial</a></li><li><a href="https://vuejs.org/guide/essentials/reactivity-fundamentals">Reactivity fundamentals</a></li><li><a href="https://vuejs.org/guide/essentials/component-basics">Component basics</a></li><li><a href="https://vuejs.org/guide/essentials/forms">Form input bindings</a></li></ul>
+ <p>You do not need Vue Router, Pinia, TypeScript or the Options API for this course. If a tutorial uses <code>export default { data() { … } }</code>, it is the older Options API style.</p>
+</div></div></section>
+</main>
+<div class="crowd" id="crowd" aria-hidden="true"></div>
+<footer class="band" style="padding-block:24px"><div class="wrap"><p>INT250 CSS Framework, self-study material. Examples use Vue 3.5 and Tailwind CSS 4. Shops, products and prices are sample data.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T='<\/script>\n\n<template>\n',S='<script setup>\n';
+
+/* ---------- Cup characters ---------- */
+const COL=['#ff9b54','#ff8fb1','#ffd23f','#5fd69b','#6cc7f5','#b79cff','#ff7f6b','#7be0d0','#c3e15a','#ffb98a'];
+const FACE={
+ happy:'<g class="eye" fill="#23193a"><circle cx="40" cy="74" r="5"/><circle cx="68" cy="74" r="5"/></g><path d="M43 86q11 13 22 0z" fill="#23193a"/><path d="M49 92q5-4 10 0-5 4-10 0" fill="#ff5d8f"/>',
+ sleepy:'<path d="M33 75q7 6 14 0M61 75q7 6 14 0M50 90h8" fill="none" stroke="#23193a" stroke-width="4" stroke-linecap="round"/>',
+ wow:'<g class="eye" fill="#fff" stroke="#23193a" stroke-width="3"><circle cx="40" cy="73" r="8"/><circle cx="68" cy="73" r="8"/></g><circle cx="41" cy="73" r="3.500" fill="#23193a"/><circle cx="69" cy="73" r="3.500" fill="#23193a"/><ellipse cx="54" cy="93" rx="5" ry="6.500" fill="#23193a"/>',
+ worry:'<g class="eye" fill="#23193a"><circle cx="40" cy="77" r="5"/><circle cx="68" cy="77" r="5"/></g><path d="M32 67l12-4M76 67l-12-4M44 95q10-10 20 0" fill="none" stroke="#23193a" stroke-width="4" stroke-linecap="round"/>'};
+const PAT={plain:'',stripes:'<path d="M8 104l40-70M34 124l46-84M64 126l40-72" stroke="#fff" stroke-width="11" opacity=".6"/>',dots:'<g fill="#fff" opacity=".7"><circle cx="26" cy="60" r="6"/><circle cx="54" cy="58" r="5"/><circle cx="84" cy="62" r="6"/><circle cx="28" cy="100" r="5"/><circle cx="54" cy="110" r="6"/><circle cx="80" cy="102" r="5"/></g>'};
+let uid=0;
+const cup=(c,mood='happy',pat='plain',cls='')=>{const id='cup'+uid++,b='M16 42h76l-6 66q-2 12-14 12H36q-12 0-14-12z';return `<svg class="mug ${cls}" viewBox="0 0 118 130" aria-hidden="true"><defs><clipPath id="${id}"><path d="${b}"/></clipPath></defs>
+<g class="steam" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" opacity=".7"><path d="M42 27q-7-8 0-14t0-10"/><path d="M64 27q-7-8 0-14t0-10"/></g>
+<path d="M88 60h7a14 14 0 0 1 0 30H84" fill="none" stroke="#23193a" stroke-width="14"/><path d="M86 60h9a14 14 0 0 1 0 30H82" fill="none" stroke="${c}" stroke-width="6"/>
+<path d="${b}" fill="${c}"/><g clip-path="url(#${id})">${PAT[pat]}<path d="M76 40h30v90H70z" fill="#23193a" opacity=".13"/><path d="M22 50l4 44" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/></g><path d="${b}" fill="none" stroke="#23193a" stroke-width="4"/>
+<ellipse cx="54" cy="42" rx="38" ry="10" fill="#fff" stroke="#23193a" stroke-width="4"/><ellipse cx="54" cy="43" rx="29" ry="5.500" fill="#7a4426"/>
+<circle cx="30" cy="86" r="5" fill="#ff5d8f" opacity=".55"/><circle cx="78" cy="86" r="5" fill="#ff5d8f" opacity=".55"/>${FACE[mood]}</svg>`};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function party(el){if(calm()||!el)return;const b=el.getBoundingClientRect();for(let i=0;i<44;i++){const d=document.createElement('i');d.className='bit';d.style.cssText=`left:${b.left+b.width/2}px;top:${b.top+b.height/3}px;background:${COL[i%10]}`;document.body.append(d);const x=(Math.random()-.5)*440,y=-120-Math.random()*260;d.animate([{transform:'none'},{transform:`translate(${x*.7}px,${y}px) rotate(${x}deg)`,offset:.4,easing:'ease-in'},{transform:`translate(${x}px,${y+520}px) rotate(${x*4}deg)`,opacity:0}],{duration:1300+Math.random()*700,easing:'ease-out'}).onfinish=()=>d.remove()}}
+
+/* ---------- Lessons ---------- */
+/* check(out, src, h) returns true or a message that says what is still missing. */
+const btn='rounded-lg px-4 py-2 font-semibold';
+const LESSONS=[
+{id:'sfc',nav:'1 Component file',t:'Your first .vue file',wk:9,min:15,sum:'Script, template and showing a value',
+ lead:'A Vue component is one file that keeps the JavaScript and the HTML of one piece of interface together. You style it with the same Tailwind classes you already use.',
+ pts:['<code>&lt;script setup&gt;</code> holds the JavaScript. Every variable you create there can be used in the template.','<code>&lt;template&gt;</code> holds the HTML.','<code>{{ shop }}</code> prints the value of <code>shop</code>. Think of it as a hole in the HTML that Vue fills.'],
+ files:{'App.vue':S+"const shop = 'Riverside Coffee'\n"+T+`  <article class="rounded-xl border border-gray-200 p-6">
+    <h2 class="text-xl font-bold text-gray-900">{{ shop }}</h2>
+    <p class="mt-2 text-gray-600">Open 8:00 to 18:00</p>
+  </article>
+</template>
+`},
+ task:'Create a variable called <code>hours</code> with the opening hours, and print it inside the <code>&lt;p&gt;</code> instead of the typed text.',
+ hint:'Add a second <code>const</code> under <code>shop</code>, then use double curly braces in the template.',
+ fix:{'App.vue':[["Coffee'\n","Coffee'\nconst hours = 'Open 8:00 to 18:00'\n"],['>Open 8:00 to 18:00<','>{{ hours }}<']]},
+ check(o,s){const a=s['App.vue'];if(!/\b(const|let)\s+hours\s*=/.test(a))return 'Create a variable named hours in the script.';if(!/\{\{\s*hours\s*\}\}/.test(a))return 'Print it in the template with {{ hours }}.';return !!$('p',o)?.textContent.trim()||'The paragraph is empty. Give hours a value.'},
+ trap:'Curly braces work only between tags. Inside an attribute, such as <code>src</code> or <code>class</code>, you need the colon syntax from lesson 3.'},
+
+{id:'ref',nav:'2 State',t:'Values that change',wk:9,min:20,sum:'ref and @click',
+ lead:'A normal variable does not update the page when it changes. Wrap the value in <code>ref()</code> and Vue updates every place that shows it. You no longer write <code>querySelector</code> or <code>textContent</code>.',
+ pts:['<code>const qty = ref(1)</code> creates a value that Vue watches.','In the script, read or change it with <code>qty.value</code>. In the template, write only <code>qty</code>.','<code>@click="increase"</code> runs a function on click, like <code>addEventListener</code>.'],
+ files:{'App.vue':S+"import { ref } from 'vue'\n\nconst qty = ref(1)\n\nfunction increase() {\n  qty.value++\n}\n"+T+`  <div class="flex items-center gap-4">
+    <button class="size-11 rounded-full bg-gray-200 text-xl">−</button>
+    <output class="text-2xl font-bold">{{ qty }}</output>
+    <button @click="increase" class="size-11 rounded-full bg-emerald-700 text-xl text-white">+</button>
+  </div>
+</template>
+`},
+ task:'Make the − button work. The number must never go below 1.',
+ hint:'Write a <code>decrease</code> function. Before subtracting, check <code>if (qty.value > 1)</code>.',
+ fix:{'App.vue':[['  qty.value++\n}\n','  qty.value++\n}\n\nfunction decrease() {\n  if (qty.value > 1) qty.value--\n}\n'],['<button class="size','<button @click="decrease" class="size']]},
+ async check(o,s,h){const n=()=>+$('output',o)?.textContent,[m,p]=$$('button',o);if(!m||!p||!$('output',o))return 'Keep both buttons and the output element.';await h.click(p);await h.click(p);const a=n();await h.click(m);if(n()!==a-1)return 'Clicking − should lower the number by 1.';for(let i=0;i<6;i++)await h.click(m);return n()===1||'The number should stop at 1. It reached '+n()+'.'},
+ trap:'Forgetting <code>.value</code> in the script is the most common Vue mistake. <code>qty++</code> in the script does not work. <code>qty.value++</code> does.'},
+
+{id:'binding',nav:'3 Classes',t:'Classes that follow the state',wk:9,min:20,sum:':class, :disabled and Tailwind',
+ lead:'Put a colon in front of an attribute and its value becomes JavaScript. This is how Tailwind and Vue meet: the state decides which classes are applied.',
+ pts:['<code>:disabled="soldOut"</code> adds the attribute only when <code>soldOut</code> is true.','<code>:class="soldOut ? \'…\' : \'…\'"</code> picks one set of classes or the other.','You can keep a normal <code>class</code> on the same element for the classes that never change. Vue joins them.'],
+ files:{'App.vue':S+"import { ref } from 'vue'\n\nconst soldOut = ref(true)\n"+T+`  <div class="flex flex-wrap items-center gap-3">
+    <button class="${btn} bg-emerald-700 text-white">
+      Add to cart
+    </button>
+    <button @click="soldOut = !soldOut" class="${btn} border border-gray-300">
+      {{ soldOut ? 'Restock' : 'Mark as sold out' }}
+    </button>
+  </div>
+</template>
+`},
+ task:'When the product is sold out, disable “Add to cart” and make it gray with <code>bg-gray-200 text-gray-500</code>. When it is in stock, keep it green.',
+ hint:'Move the two color classes out of <code>class</code> and into <code>:class</code>. Leave the shape and spacing classes where they are.',
+ fix:{'App.vue':[[`<button class="${btn} bg-emerald-700 text-white">`,`<button
+      :disabled="soldOut"
+      :class="soldOut ? 'bg-gray-200 text-gray-500' : 'bg-emerald-700 text-white'"
+      class="${btn}"
+    >`]]},
+ async check(o,s,h){const b=()=>$$('button',o);if(b().length<2)return 'Keep both buttons.';if(!b()[0].disabled)return 'The button should be disabled while the product is sold out.';if(!/bg-gray/.test(b()[0].className)||/bg-emerald/.test(b()[0].className))return 'While sold out, the button should have the gray classes and not the green ones.';await h.click(b()[1]);if(b()[0].disabled)return 'After restocking, the button should work again.';return /bg-emerald/.test(b()[0].className)&&!/bg-gray/.test(b()[0].className)||'After restocking, the button should be green.'},
+ trap:'Always write full class names. <code>\'bg-\' + color + \'-700\'</code> does not work, because Tailwind reads your source files as text and never finds the finished name.'},
+
+{id:'props',nav:'4 Props',t:'One card, many products',wk:9,min:25,sum:'Reusable components with props',
+ lead:'Props are the settings of a component, passed like HTML attributes. The markup stays in one file, and each use provides its own content. This replaces the copied cards in your week 9 UI kit.',
+ pts:['<code>defineProps</code> lists what the component accepts and the type of each value.','<code>name="Latte"</code> passes text. <code>:price="65"</code> passes a number, because the colon means JavaScript.','Import the file, then use it as a tag. This editor has two files: switch between them with the tabs.'],
+ files:{'App.vue':S+"import ProductCard from './ProductCard.vue'\n"+T+`  <div class="grid gap-3">
+    <ProductCard name="Latte" :price="65" />
+    <ProductCard name="Thai tea" :price="50" />
+  </div>
+</template>
+`,'ProductCard.vue':S+"defineProps({\n  name: String,\n  price: Number\n})\n"+T+`  <article class="rounded-xl border border-gray-200 p-4">
+    <h3 class="font-bold text-gray-900">{{ name }}</h3>
+    <p class="mt-1 text-emerald-700">{{ price }} baht</p>
+  </article>
+</template>
+`},
+ task:'Add a prop called <code>detail</code> to the card and show it in a new paragraph. Give both products a different detail.',
+ hint:'Three edits: add <code>detail: String</code> in <code>defineProps</code>, print it in the card, and add <code>detail="…"</code> to both tags in App.vue.',
+ fix:{'App.vue':[['name="Latte" ','name="Latte" detail="Double shot, steamed milk" '],['name="Thai tea" ','name="Thai tea" detail="Strong tea, condensed milk" ']],'ProductCard.vue':[['price: Number\n','price: Number,\n  detail: String\n'],['</h3>\n','</h3>\n    <p class="text-sm text-gray-600">{{ detail }}</p>\n']]},
+ check(o,s){if(!/defineProps\([\s\S]*\bdetail\b/.test(s['ProductCard.vue']))return 'Add detail to defineProps in ProductCard.vue.';const d=[...s['App.vue'].matchAll(/\bdetail="([^"]+)"/g)].map(m=>m[1]);if(d.length<2)return 'Pass a detail to both cards in App.vue.';if(new Set(d).size<2)return 'Give the two products different details.';return d.every(x=>o.textContent.includes(x))||'The details are passed but not shown. Print {{ detail }} in the card.'},
+ trap:'A component must not change its own props. Data goes down through props. To send something back up, use an event, as in lesson 9.'},
+
+{id:'list',nav:'5 Lists',t:'Build a page from data',wk:9,min:20,sum:'v-for and :key',
+ lead:'Real pages show lists: products, posts, table rows. Keep the data in an array and let <code>v-for</code> repeat the element for each item.',
+ pts:['<code>v-for="p in products"</code> repeats the element. Inside it, <code>p</code> is the current item.','<code>:key="p.id"</code> gives each item an identity, so Vue updates the right one. Use an id, not the position.','When the array changes, the page changes.'],
+ files:{'App.vue':S+"import { ref } from 'vue'\n\nconst products = ref([\n  { id: 1, name: 'Latte', price: 65 },\n  { id: 2, name: 'Thai tea', price: 50 },\n  { id: 3, name: 'Croissant', price: 75 }\n])\n"+T+`  <h2 class="mb-3 text-lg font-bold">Menu</h2>
+  <ul class="grid gap-2">
+    <li
+      v-for="p in products"
+      :key="p.id"
+      class="flex justify-between rounded-lg bg-gray-100 px-4 py-3"
+    >
+      <span>{{ p.name }}</span>
+      <span class="font-semibold">{{ p.price }} baht</span>
+    </li>
+  </ul>
+</template>
+`},
+ task:'Add a fourth product with its own id. Then show the number of products next to the word Menu, using <code>products.length</code>.',
+ hint:'Put a comma after the third product before adding the next one. The heading can be <code>Menu ({{ products.length }})</code>.',
+ fix:{'App.vue':[["price: 75 }\n","price: 75 },\n  { id: 4, name: 'Cocoa', price: 60 }\n"],['Menu<','Menu ({{ products.length }})<']]},
+ check(o,s){const n=$$('li',o).length;if(n<4)return 'The list still has '+n+' products. Add one more to the array.';const ids=[...s['App.vue'].matchAll(/\bid:\s*(\d+)/g)].map(m=>m[1]);if(new Set(ids).size<ids.length)return 'Two products have the same id. Each id must be unique.';if(!/products\.length/.test(s['App.vue']))return 'Use products.length for the count, so that it is always right.';return ($('h2',o)?.textContent||'').includes(n)||'Show the count in the Menu heading.'},
+ trap:'Typing <code>Menu (4)</code> looks right today and is wrong tomorrow. If a value can be worked out from the data, let Vue work it out.'},
+
+{id:'show',nav:'6 Conditions',t:'Show the right thing',wk:10,min:25,sum:'v-if and computed',
+ lead:'Good interfaces explain what is happening, including when there is nothing to show. <code>v-if</code> adds an element only when a condition is true, and <code>computed</code> keeps a result up to date.',
+ pts:['<code>computed(() => …)</code> recalculates when a value inside it changes. Read it like a ref.','<code>v-if="condition"</code> puts the element on the page or removes it. <code>v-else</code> can follow directly after.','Here, the buttons change <code>filter</code>, and <code>shown</code> follows by itself.'],
+ files:{'App.vue':S+"import { ref, computed } from 'vue'\n\nconst filters = ['All', 'Drinks', 'Bakery', 'Gifts']\nconst filter = ref('All')\n\nconst products = [\n  { id: 1, name: 'Latte', type: 'Drinks' },\n  { id: 2, name: 'Thai tea', type: 'Drinks' },\n  { id: 3, name: 'Croissant', type: 'Bakery' }\n]\n\nconst shown = computed(() =>\n  products.filter(p => filter.value === 'All' || p.type === filter.value)\n)\n"+T+`  <div class="mb-4 flex flex-wrap gap-2">
+    <button
+      v-for="f in filters"
+      :key="f"
+      @click="filter = f"
+      :aria-pressed="filter === f"
+      :class="filter === f ? 'bg-gray-900 text-white' : 'bg-gray-100'"
+      class="rounded-full px-4 py-2 text-sm font-semibold"
+    >
+      {{ f }}
+    </button>
+  </div>
+  <ul class="grid gap-2">
+    <li v-for="p in shown" :key="p.id" class="rounded-lg border border-gray-200 px-4 py-3">
+      {{ p.name }}
+    </li>
+  </ul>
+</template>
+`},
+ task:'Choose Gifts: the page is blank, and a user may think it is broken. Add a paragraph with a helpful message that appears only when no products are shown.',
+ hint:'Use <code>v-if="shown.length === 0"</code> on a <code>&lt;p&gt;</code> below the list.',
+ fix:{'App.vue':[['  </ul>\n','  </ul>\n  <p v-if="shown.length === 0" class="rounded-lg bg-amber-50 p-4 text-amber-900">\n    No gifts yet. Try Drinks or Bakery.\n  </p>\n']]},
+ async check(o,s,h){const b=t=>$$('button',o).find(x=>x.textContent.trim()===t);if(!b('Gifts')||!b('All'))return 'Keep the filter buttons All and Gifts.';if($('p',o))return 'The message should be hidden while products are shown.';await h.click(b('Gifts'));if(!$('p',o)?.textContent.trim())return 'Choosing Gifts should show a message in a paragraph.';await h.click(b('All'));return !$('p',o)||'The message should disappear when products are shown again.'},
+ trap:'<code>v-if</code> removes the element. <code>v-show</code> only hides it with CSS. Use <code>v-show</code> for something that opens and closes often.'},
+
+{id:'forms',nav:'7 Forms',t:'Forms that help the user',wk:10,min:35,sum:'v-model, validation and error states',
+ lead:'<code>v-model</code> connects an input to a ref in both directions. With that, the error states from week 10 become a matter of choosing classes.',
+ pts:['<code>v-model="email"</code> keeps <code>email</code> equal to what the user typed.','<code>@submit.prevent="submit"</code> runs your function and stops the page from reloading.','Show errors after the user tries to submit, not while they are still typing for the first time.'],
+ files:{'App.vue':S+"import { ref, computed } from 'vue'\n\nconst email = ref('')\nconst tried = ref(false)\nconst done = ref(false)\n\nconst emailError = computed(() =>\n  email.value.includes('@') ? '' : 'Enter an email address with an @ sign.'\n)\n\nfunction submit() {\n  tried.value = true\n  done.value = !emailError.value\n}\n"+T+`  <form @submit.prevent="submit" novalidate class="grid max-w-sm gap-4">
+    <div>
+      <label for="email" class="font-semibold">Email</label>
+      <input
+        id="email"
+        v-model="email"
+        type="email"
+        :aria-invalid="tried && !!emailError"
+        aria-describedby="email-error"
+        :class="tried && emailError ? 'border-red-600' : 'border-gray-400'"
+        class="mt-1 w-full rounded-lg border px-3 py-2"
+      />
+      <p v-if="tried && emailError" id="email-error" class="mt-1 text-sm text-red-700">
+        {{ emailError }}
+      </p>
+    </div>
+    <div>
+      <label for="password" class="font-semibold">Password</label>
+      <input id="password" type="password" class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2" />
+    </div>
+    <button class="${btn} bg-emerald-700 text-white">Sign up</button>
+    <p v-if="done" role="status" class="font-semibold text-emerald-800">Account created.</p>
+  </form>
+</template>
+`},
+ task:'Validate the password too. If it is shorter than 8 characters, show an error with <code>id="password-error"</code> and do not create the account.',
+ hint:'Copy the email pattern: a <code>password</code> ref, a <code>passwordError</code> computed with <code>password.value.length >= 8</code>, <code>v-model</code> on the input, and a paragraph. Then check both errors in <code>submit</code>.',
+ fix:{'App.vue':[["const tried","const password = ref('')\nconst tried"],["@ sign.'\n)\n","@ sign.'\n)\nconst passwordError = computed(() =>\n  password.value.length >= 8 ? '' : 'Use at least 8 characters.'\n)\n"],["= !emailError.value","= !emailError.value && !passwordError.value"],['      <input id="password" type="password" class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2" />\n',`      <input
+        id="password"
+        v-model="password"
+        type="password"
+        :aria-invalid="tried && !!passwordError"
+        aria-describedby="password-error"
+        :class="tried && passwordError ? 'border-red-600' : 'border-gray-400'"
+        class="mt-1 w-full rounded-lg border px-3 py-2"
+      />
+      <p v-if="tried && passwordError" id="password-error" class="mt-1 text-sm text-red-700">
+        {{ passwordError }}
+      </p>
+`]]},
+ async check(o,s,h){const e=$('#email',o),p=$('#password',o),f=$('form',o);if(!e||!p||!f)return 'Keep the form and both inputs with their ids.';await h.type(e,'mali@example.com');await h.type(p,'abc');await h.submit(f);if($('[role=status]',o))return 'A 3-character password should not create an account.';if(!$('#password-error',o)?.textContent.trim())return 'Show an error in an element with id="password-error".';await h.type(p,'longenough');await h.submit(f);if($('#password-error',o)?.textContent.trim())return 'The error should disappear when the password is long enough.';return !!$('[role=status]',o)||'With a valid email and password, the account should be created.'},
+ trap:'Checking in the browser helps the user, but it is not security. Anyone can skip it, so a real server must check the data again.'},
+
+{id:'motion',nav:'8 Transition',t:'Enter and leave with motion',wk:11,min:20,sum:'The Transition component with Tailwind',
+ lead:'CSS cannot animate an element that has already been removed from the page. Vue’s <code>&lt;Transition&gt;</code> waits for the animation to finish, then removes the element.',
+ pts:['Wrap one element that uses <code>v-if</code> or <code>v-show</code>.','<code>enter-from-class</code> is how it looks before it arrives. <code>enter-active-class</code> holds the duration and easing.','<code>leave-active-class</code> and <code>leave-to-class</code> do the same on the way out.'],
+ files:{'App.vue':S+"import { ref } from 'vue'\n\nconst open = ref(false)\n"+T+`  <button
+    @click="open = !open"
+    :aria-expanded="open"
+    class="${btn} bg-gray-900 text-white"
+  >
+    {{ open ? 'Hide details' : 'Show details' }}
+  </button>
+
+  <Transition
+    enter-active-class="transition duration-300 ease-out motion-reduce:transition-none"
+    enter-from-class="-translate-y-3 opacity-0"
+  >
+    <div v-if="open" class="mt-4 rounded-xl bg-emerald-50 p-5 text-emerald-950">
+      Beans from Chiang Rai, roasted every Monday.
+    </div>
+  </Transition>
+</template>
+`},
+ task:'The panel slides in but vanishes suddenly. Add a leave transition that is a little faster than the enter transition, and respect reduced motion.',
+ hint:'Add <code>leave-active-class</code> with <code>transition duration-200 ease-in motion-reduce:transition-none</code>, and <code>leave-to-class</code> with the same classes as <code>enter-from-class</code>.',
+ fix:{'App.vue':[['enter-from-class="-translate-y-3 opacity-0"\n','enter-from-class="-translate-y-3 opacity-0"\n    leave-active-class="transition duration-200 ease-in motion-reduce:transition-none"\n    leave-to-class="-translate-y-3 opacity-0"\n']]},
+ async check(o,s,h){const a=s['App.vue'],l=a.match(/leave-active-class="([^"]*)"/)?.[1];if(!l)return 'Add leave-active-class to <Transition>.';if(!/\btransition\b/.test(l)||!/duration-\d+/.test(l))return 'leave-active-class needs transition and a duration, such as duration-200.';if(!/motion-reduce:|motion-safe:/.test(l))return 'Add motion-reduce:transition-none for people who turn motion off.';if(!/leave-to-class="[^"]*opacity-0/.test(a))return 'Add leave-to-class with opacity-0, so the panel fades out.';const e=+a.match(/enter-active-class="[^"]*?duration-(\d+)/)?.[1],d=+l.match(/duration-(\d+)/)[1];return !(d>=e)||'Leaving should be faster than entering. Use a smaller duration.'},
+ trap:'<code>&lt;Transition&gt;</code> accepts one element. For a list that grows and shrinks, use <code>&lt;TransitionGroup&gt;</code>.'},
+
+{id:'events',nav:'9 Events',t:'Components that talk back',wk:12,min:30,sum:'emit, slots and a dialog',
+ lead:'Props send data down. Events send messages up. A dialog should not know what happens after it closes. It only reports what the user did, and the page decides.',
+ pts:['<code>defineEmits</code> lists the messages that a component can send. <code>emit(\'close\')</code> sends one.','The parent listens with <code>@close="…"</code>, exactly like a click.','<code>&lt;slot /&gt;</code> is the place where the parent’s content appears.'],
+ files:{'App.vue':S+"import { ref } from 'vue'\nimport BaseDialog from './BaseDialog.vue'\n\nconst open = ref(false)\nconst message = ref('')\n"+T+`  <button @click="open = true" class="${btn} bg-emerald-700 text-white">Order now</button>
+  <p class="mt-3" role="status">{{ message }}</p>
+
+  <BaseDialog v-if="open" title="Place this order?" @close="open = false">
+    2 lattes, 130 baht. Pick up in 10 minutes.
+  </BaseDialog>
+</template>
+`,'BaseDialog.vue':S+"import { ref, onMounted } from 'vue'\n\ndefineProps({ title: String })\nconst emit = defineEmits(['close'])\n\nconst closeButton = ref(null)\nonMounted(() => closeButton.value.focus())\n"+T+`  <div class="absolute inset-0 grid place-items-center bg-black/50 p-4" @keydown.esc="emit('close')">
+    <section role="dialog" aria-modal="true" :aria-label="title" class="w-full max-w-sm rounded-xl bg-white p-5">
+      <h2 class="text-lg font-bold">{{ title }}</h2>
+      <p class="my-3 text-gray-700"><slot /></p>
+      <div class="flex justify-end gap-2">
+        <button ref="closeButton" @click="emit('close')" class="${btn} border border-gray-300">Cancel</button>
+      </div>
+    </section>
+  </div>
+</template>
+`},
+ task:'Add a Confirm button to the dialog that sends a <code>confirm</code> event. When the page receives it, close the dialog and set the message to “Order placed”.',
+ hint:'Add <code>\'confirm\'</code> to <code>defineEmits</code>. In App.vue, write a <code>placeOrder</code> function that changes both refs, and add <code>@confirm="placeOrder"</code>.',
+ fix:{'App.vue':[["const message = ref('')\n","const message = ref('')\n\nfunction placeOrder() {\n  open.value = false\n  message.value = 'Order placed'\n}\n"],['@close="open = false"','@close="open = false" @confirm="placeOrder"']],'BaseDialog.vue':[["['close']","['close', 'confirm']"],['Cancel</button>\n',`Cancel</button>\n        <button @click="emit('confirm')" class="${btn} bg-emerald-700 text-white">Confirm</button>\n`]]},
+ async check(o,s,h){const b=(t,r=o)=>$$('button',r).find(x=>x.textContent.trim().toLowerCase()===t),d=()=>$('[role=dialog]',o);if(!b('order now'))return 'Keep the Order now button.';await h.click(b('order now'));if(!d())return 'Order now should open the dialog.';if(!b('confirm',d()))return 'Add a button labelled Confirm to the dialog.';await h.click(b('confirm',d()));if(d())return 'The dialog should close after Confirm.';if(!/order placed/i.test(o.textContent))return 'Show the message Order placed on the page.';if(!/defineEmits\([^)]*confirm/.test(s['BaseDialog.vue']))return 'List confirm in defineEmits.';await h.click(b('order now'));await h.click(b('cancel',d()));return !d()||'Cancel should still close the dialog.'},
+ trap:'This example moves focus into the dialog and closes with Esc. A finished dialog must also keep Tab inside it and return focus to the button that opened it. The native <code>&lt;dialog&gt;</code> element from week 12 does most of that for you.'},
+
+{id:'project',nav:'10 Mini shop',t:'Put it together: a mini shop',wk:'13 to 14',min:60,sum:'Props, events, lists and a cart',
+ lead:'This shop uses everything so far. The cards already send an <code>add</code> event, but the page does not listen yet. Finish it, then restyle it as your own.',
+ pts:['<code>cart</code> is an object that maps a product id to a quantity, such as <code>{ 1: 2 }</code> for two lattes.','<code>count</code> already adds up the quantities with a <code>computed</code>.','<code>v-bind="p"</code> passes every field of <code>p</code> as a prop. It is short for <code>:name="p.name" :price="p.price"</code>.'],
+ files:{'App.vue':S+"import { ref, computed } from 'vue'\nimport ProductCard from './ProductCard.vue'\n\nconst products = [\n  { id: 1, name: 'Latte', price: 65 },\n  { id: 2, name: 'Thai tea', price: 50 },\n  { id: 3, name: 'Croissant', price: 75 }\n]\n\nconst cart = ref({})\n\nconst count = computed(() =>\n  products.reduce((sum, p) => sum + (cart.value[p.id] || 0), 0)\n)\n\nfunction add(id) {\n  // 1. Add one to the quantity of this product\n}\n\n// 2. Create a computed called total\n"+T+`  <header class="mb-4 flex items-baseline justify-between">
+    <h2 class="text-xl font-bold">Riverside Coffee</h2>
+    <p>{{ count }} in cart</p>
+  </header>
+
+  <div class="grid gap-3">
+    <ProductCard v-for="p in products" :key="p.id" v-bind="p" />
+  </div>
+
+  <footer class="mt-4 flex justify-between border-t border-gray-300 pt-4 font-bold">
+    <span>Total</span>
+    <output>0 baht</output>
+  </footer>
+</template>
+`,'ProductCard.vue':S+"defineProps({ id: Number, name: String, price: Number })\nconst emit = defineEmits(['add'])\n"+T+`  <article class="flex items-center justify-between rounded-xl border border-gray-200 p-4">
+    <div>
+      <h3 class="font-bold">{{ name }}</h3>
+      <p class="text-gray-600">{{ price }} baht</p>
+    </div>
+    <button @click="emit('add')" :aria-label="'Add ' + name" class="${btn} bg-emerald-700 text-white">Add</button>
+  </article>
+</template>
+`},
+ task:'Make the Add buttons work and show the correct total. Two lattes and one Thai tea should cost 180 baht.',
+ hint:'Three edits in App.vue: fill in <code>add</code>, listen with <code>@add="add(p.id)"</code> on the card, and write <code>total</code> like <code>count</code> but multiply by <code>p.price</code>.',
+ fix:{'App.vue':[["  // 1. Add one to the quantity of this product\n","  cart.value[id] = (cart.value[id] || 0) + 1\n"],["// 2. Create a computed called total\n","const total = computed(() =>\n  products.reduce((sum, p) => sum + (cart.value[p.id] || 0) * p.price, 0)\n)\n"],['v-bind="p" />','v-bind="p" @add="add(p.id)" />'],['<output>0 baht','<output>{{ total }} baht']]},
+ async check(o,s,h){const b=$$('article button',o),t=()=>parseFloat(($('output',o)?.textContent||'').replace(/,/g,''));if(b.length<3||!$('output',o))return 'Keep the three products and the output element.';if(t()!==0)return 'An empty cart should cost 0 baht.';await h.click(b[0]);await h.click(b[0]);if(!/(^|\D)2 in cart/.test(o.textContent))return 'After two clicks on Latte, the header should say 2 in cart.';await h.click(b[1]);return t()===180||'Two lattes and one Thai tea should cost 180 baht. The page shows '+$('output',o).textContent.trim()+'.'},
+ trap:'Do not keep <code>total</code> in its own ref and update it by hand. Two copies of the same fact drift apart. Work it out from the cart with <code>computed</code>.',
+ more:'Next steps for your own version: a remove button, an empty-cart message, a grid with <code>sm:grid-cols-2</code>, dark mode with <code>dark:</code>, and a transition on the total.'}
+];
+
+/* ---------- Saved work ---------- */
+const KEY='vue-basics-1';let st={edits:{},done:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.edits&&x.done)st=x}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const srcOf=l=>({...l.files,...st.edits[l.id]});
+const solve=l=>{const r={...l.files};for(const f in l.fix)for(const [a,b] of l.fix[f]){if(!r[f].includes(a))throw Error('fix '+l.id+': '+a);r[f]=r[f].replace(a,()=>b)}return r};
+
+/* ---------- Compile and run .vue files ---------- */
+let sfc;const compiler=()=>sfc??=import('https://cdn.jsdelivr.net/npm/@vue/compiler-sfc@3.5.47/dist/compiler-sfc.esm-browser.js').catch(e=>{sfc=null;throw Error('The Vue compiler could not load. Check your internet connection, then press Run again.')});
+function toCode(C,name,src){
+  if(!/<script/.test(src))src='<script setup>void 0<\/script>'+src;
+  const {descriptor:d,errors}=C.parse(src,{filename:name});
+  if(errors.length)throw Error(name+': '+errors[0].message);
+  if(!d.template)throw Error(name+': add a <template> block.');
+  if(!d.scriptSetup)throw Error(name+': use <script setup> in these lessons.');
+  let js;try{js=C.compileScript(d,{id:'x',inlineTemplate:true,genDefaultAs:'__sfc',sourceMap:false}).content}catch(e){throw Error(name+': '+e.message)}
+  return js.replace(/^\s*import\s+([^'"]*?)\s*from\s*['"]([^'"]+)['"];?/gm,(m,what,from)=>{
+    if(from==='vue'&&what[0]==='{')return 'const '+what.replace(/\sas\s/g,': ')+' = Vue;';
+    if(/^\.\/.*\.vue$/.test(from))return `const ${what} = __need(${JSON.stringify(from.split('/').pop())});`;
+    throw Error(name+': this editor can import only from \'vue\' and from the files in its tabs, not '+from+'.')});
+}
+function evalCode(name,js){ // an inline script, so the page needs no eval()
+  delete window.__made;let bad;const onerr=e=>{bad=e.message;e.preventDefault()};
+  addEventListener('error',onerr);const s=document.createElement('script');
+  s.textContent='window.__made=function(Vue,__need){'+js+'\nreturn __sfc}';document.body.append(s);s.remove();removeEventListener('error',onerr);
+  if(!window.__made)throw Error(name+': '+(bad||'the code could not run.'));return window.__made;
+}
+let app;const stop=()=>{if(app){try{app.unmount()}catch{}app=null}};
+async function run(src,out,err){
+  const C=await compiler();if(!window.Vue)throw Error('Vue could not load. Check your internet connection, then reload the page.');
+  const fn={},mod={};for(const f in src)fn[f]=evalCode(f,toCode(C,f,src[f]));
+  const need=f=>{if(!fn[f])throw Error('There is no file named '+f+'.');return mod[f]??=fn[f](Vue,need)};
+  const root=need('App.vue');stop();out.textContent='';const el=document.createElement('div');out.append(el);
+  app=Vue.createApp(root);const say=m=>{err.textContent=err.textContent?err.textContent+'\n'+m:m};
+  app.config.errorHandler=e=>say('Error: '+(e?.message||e));app.config.warnHandler=m=>say('Vue warning: '+m);
+  app.mount(el);await Vue.nextTick();
+}
+const h={click:async e=>{e?.click();await Vue.nextTick()},type:async(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));await Vue.nextTick()},submit:async f=>{f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));await Vue.nextTick()}};
+window.vueBasics={LESSONS,solve,run,h}; // used to test the lessons
+
+/* ---------- Editor colors ---------- */
+const RX=/(<\!--[\s\S]*?-->|\/\/[^\n]*)|("[^"]*"|'[^'\n]*')|(<\/?[\w-]+|\/?>)|(\{\{|\}\}|\sv-[\w-]+|\s[@:][\w.-]+(?==))|\b(const|let|function|return|if|else|import|from|true|false|null)\b/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(RX)){const c=m[1]?'c':m[2]?'s':m[3]?'t':m[4]?'d':'k';o+=esc(s.slice(i,m.index))+`<span class="${c}">${esc(m[0])}</span>`;i=m.index+m[0].length}return o+esc(s.slice(i))+'\n '};
+
+/* ---------- Lesson view ---------- */
+let turn=0;
+function lesson(l){
+  const i=LESSONS.indexOf(l),box=$('#lessonin'),names=Object.keys(l.files);let cur=names[0],src=srcOf(l);const me=++turn;
+  const nx=LESSONS[i+1],pv=LESSONS[i-1];
+  $('#lesson').style.setProperty('--c',COL[i]);$('#lhead').innerHTML=`<div class="wrap"><div class="txt"><h2>${l.t}</h2><p class="meta">Lesson ${i+1} of ${LESSONS.length}. Week ${l.wk}. About ${l.min} minutes.</p><p>${l.lead}</p></div>${cup(COL[i],'happy','stripes')}</div>`;
+  box.innerHTML=`<ul class="pts">${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <div class="lab"><div class="side"><div class="tabs" role="tablist" aria-label="Files">${names.map(n=>`<button role="tab" data-f="${n}">${n}</button>`).join('')}</div>
+  <div class="ed"><pre aria-hidden="true"></pre><textarea id="code" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+  <div class="acts"><button class="main" id="run">Run</button><button id="reset">Reset code</button><small>Ctrl or ⌘ + Enter runs. Press Esc, then Tab, to leave the editor.</small></div></div>
+  <div class="view"><h3>Preview</h3><div class="out" id="out">Loading the Vue compiler. This takes a few seconds the first time.</div><pre class="err" id="err" role="alert"></pre></div></div>
+  <div class="task"><span id="pal" style="display:contents"></span><div><h3>Your turn</h3><p>${l.task}</p><div class="btns"><button class="main" id="check">Check my answer</button><button id="hintb" aria-expanded="false">Show a hint</button><button id="solb">Load the solution</button></div><p class="res" id="res" role="status"></p><p class="note" id="hint" hidden>${l.hint}</p></div></div>
+  <div class="trap"><h3>Watch out</h3><p>${l.trap}</p>${l.more?`<p>${l.more}</p>`:''}</div>
+  <div class="pager">${pv?`<a href="#${pv.id}">Back: ${pv.t}</a>`:'<a href="#home">Back to overview</a>'}${i===4?'<a href="#setup">Create a real project</a>':''}${nx?`<a href="#${nx.id}">Next: ${nx.t}</a>`:'<a href="#setup">Next: Create a real project</a>'}</div>`;
+  const ta=$('#code'),pre=$('.ed pre'),out=$('#out'),err=$('#err'),res=$('#res');
+  const feel=(m,k='')=>{$('#pal').innerHTML=cup(COL[i],m,'dots',k)};feel(st.done[l.id]?'happy':'sleepy');
+  const show=()=>{ta.value=src[cur];pre.innerHTML=paint(src[cur]);$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===cur))};
+  const keep=()=>{st.edits[l.id]={...src};save()};
+  const go=async()=>{err.textContent='';try{await run(src,out,err);return me===turn}catch(e){if(me===turn){stop();out.textContent='Fix the error below, then press Run.';err.textContent=e.message}return false}};
+  $('.tabs').onclick=e=>{const f=e.target.dataset.f;if(f){cur=f;show();$('.ed').scrollTo(0,0)}};
+  ta.oninput=()=>{src[cur]=ta.value;pre.innerHTML=paint(ta.value);res.textContent='';keep()};
+  let esced=false;ta.onkeydown=e=>{if(e.key==='Escape'){esced=true;return}if(e.key==='Tab'&&!esced&&!e.shiftKey){e.preventDefault();document.execCommand('insertText',false,'  ')}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go()}if(e.key!=='Tab')esced=false};
+  $('#run').onclick=go;
+  let undo=null;const swap=(to,msg)=>{undo={...src};src={...to};keep();show();go();res.className='res';res.textContent=msg+' ';const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{src=undo;keep();show();go();res.textContent=''};res.append(b)};
+  $('#reset').onclick=()=>swap(l.files,'The code is back to the start.');
+  $('#solb').onclick=()=>swap(solve(l),'This is one possible solution. Read it, then try to write it yourself.');
+  $('#hintb').onclick=e=>{const x=$('#hint');x.hidden=!x.hidden;e.target.setAttribute('aria-expanded',!x.hidden);e.target.textContent=x.hidden?'Show a hint':'Hide the hint'};
+  $('#check').onclick=async()=>{res.className='res';res.textContent='Checking…';if(!await go()){res.className='res no';res.textContent='The code has an error. Read the message under the preview.';feel('worry','pop');return}
+    let r;try{r=await l.check(out,src,h)}catch(e){r='The check stopped: '+e.message}
+    if(me!==turn)return;const bad=err.textContent;await go();
+    if(r===true&&!bad){st.done[l.id]=1;save();nav();res.className='res yes';res.textContent='Correct. '+(nx?'You are ready for the next lesson.':'You finished all ten lessons.');feel('happy','jump');party($('#pal svg'))}
+    else{res.className='res no';res.textContent=r===true?'It works, but Vue reports a problem. Read the message under the preview.':r;feel(r===true?'worry':'wow','pop')}
+    if(bad)err.textContent=bad};
+  show();go();
+}
+
+/* ---------- Pages ---------- */
+const PAGES=['home','setup','cheatsheet',...LESSONS.map(l=>l.id)];
+let here='home';
+function menu(open){$('#menu').hidden=!open;$('#menub').setAttribute('aria-expanded',!!open)}
+function nav(){
+  const i=LESSONS.findIndex(l=>l.id===here),name=l=>l.nav.replace(/^\d+ /,''),cur=id=>id===here?' aria-current="page"':'';
+  $('#nav').innerHTML=`<a href="#home"${cur('home')}>Home</a><button id="menub" aria-expanded="false" aria-controls="menu" style="--c:${COL[i]||'#ffd23f'}">${i<0?'Lessons':`Lesson ${i+1}<span>${name(LESSONS[i])}</span>`}</button><a href="#setup"${cur('setup')}>Setup</a><a href="#cheatsheet"${cur('cheatsheet')}>Cheat sheet</a>`;
+  $('#menu').innerHTML='<ol>'+LESSONS.map((l,k)=>`<li><a href="#${l.id}" style="--c:${COL[k]}"${cur(l.id)}><i>${k+1}</i>${name(l)}<small>${st.done[l.id]?'✓ Done':'Week '+l.wk}</small></a></li>`).join('')+'</ol>';
+  $('#menub').onclick=()=>menu($('#menu').hidden)}
+$('#menu').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('pointerdown',e=>{if(!e.target.closest('.top'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden){menu(false);$('#menub').focus()}});
+function plan(){const n=LESSONS.filter(l=>st.done[l.id]).length;$('#got').textContent=n===10?'All ten cups are awake!':`${n} of 10 awake.`;
+  $('#plan').innerHTML=LESSONS.map((l,i)=>{const d=st.done[l.id];return `<li><a href="#${l.id}" style="--c:${COL[i]}">${cup(i%2?'#fff':'#fff6df',d?'happy':'sleepy',d?'dots':'plain')}${d?'<i class="stamp" style="font-style:normal">Done</i>':''}<b>${l.t}</b><span>${l.sum}</span><small>Week ${l.wk}, ${l.min} min</small></a></li>`}).join('')}
+function route(first){
+  const id=location.hash.slice(1),l=LESSONS.find(x=>x.id===id);here=PAGES.includes(id)?id:'home';
+  stop();turn++;for(const s of ['home','setup','cheatsheet'])$('#'+s).hidden=s!==here;$('#lesson').hidden=!l;
+  nav();$('#menu').hidden=true;if(l)lesson(l);else $('#lessonin').textContent=$('#lhead').textContent='';if(here==='home')plan();
+  if(first!==true){scrollTo(0,0)}
+}
+addEventListener('hashchange',route);
+
+/* ---------- Overview demo ---------- */
+const look={pat:'dots',mood:'happy'};
+function shelf(k=''){const n=+$('#many').value;$('#manyv').textContent=n;
+  $('#shelf').innerHTML=COL.slice(0,n).map(c=>`<div>${cup(c,look.mood,look.pat,k)}</div>`).join('');$$('#shelf svg').forEach((x,i)=>x.style.animationDelay=i*45+'ms');
+  for(const g in look)$$('#'+g+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===look[g]));
+  $('#cost').innerHTML=['HTML','Vue'].map((t,i)=>`<b>${t}</b><span style="display:flex;gap:10px;align-items:center"><i class="${i?'v':''}" style="width:${(i?1:n)/8*66}%"></i>${i?'1 edit':n+' edits'}</span>`).join('')}
+$('#many').oninput=()=>shelf();for(const g in look)$('#'+g).onclick=e=>{if(e.target.dataset.v){look[g]=e.target.dataset.v;shelf('pop')}};shelf();
+$$('[data-cup]').forEach(e=>{e.style.display='contents';e.innerHTML=cup(e.dataset.cup,e.dataset.m,'stripes')});
+$('#crowd').innerHTML=COL.map((c,i)=>cup(c,['happy','wow','happy','sleepy'][i%4],['dots','stripes','plain'][i%3])).join('');
+
+/* ---------- Setup and cheat sheet ---------- */
+const STEPS=[['Create the project','npm create vite@latest my-shop -- --template vue\ncd my-shop\nnpm install\nnpm install tailwindcss @tailwindcss/vite','If Vite offers to install and start for you, choose No, then type the remaining lines yourself.'],
+['Replace vite.config.js',"import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport tailwindcss from '@tailwindcss/vite'\n\nexport default defineConfig({\n  base: './',\n  plugins: [vue(), tailwindcss()]\n})",'The line <code>base: \'./\'</code> lets the finished site work inside a GitHub Pages folder.'],
+['Replace everything in src/style.css','@import "tailwindcss";','<code>src/main.js</code> already imports this file. Add your <code>@theme</code> tokens below this line, as in week 2.'],
+['Copy a lesson into the project','src/App.vue\nsrc/ProductCard.vue','Paste the lesson 5 or lesson 10 code into these files. The code is the same as in these lessons. You can delete <code>src/components/HelloWorld.vue</code>.'],
+['Start the dev server','npm run dev','Open the address that appears, usually <code>http://localhost:5173</code>.'],
+['Build and publish','npm run build\nnpx gh-pages -d dist','First push the project to a GitHub repository. The second command uploads the <code>dist</code> folder to a branch called <code>gh-pages</code>. Then choose that branch in the repository under Settings, Pages. See <a href="https://vite.dev/guide/static-deploy">Vite’s deployment guide</a> for other hosts.']];
+$('#steps').innerHTML=STEPS.map(([t,c,n])=>`<li><h3>${t}</h3><div class="cb"><pre class="code">${esc(c)}</pre><button>Copy</button></div><p>${n}</p></li>`).join('');
+$('#steps').onclick=async e=>{if(e.target.tagName!=='BUTTON')return;const b=e.target,p=b.previousSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};
+const CH=[['Print a value','el.textContent = name','{{ name }}','sfc'],['Keep a value that changes','let qty = 1','const qty = ref(1)','ref'],['React to a click',"el.addEventListener('click', add)",'@click="add"','ref'],['Switch classes',"el.classList.toggle('bg-red-600', bad)",":class=\"bad ? 'bg-red-600' : ''\"",'binding'],['Reuse markup','Copy and paste','<ProductCard name="Latte" />','props'],['Repeat an element','A loop with createElement','v-for="p in products" :key="p.id"','list'],['Show or remove an element','el.hidden = true','v-if="open"','show'],['Work out a value','Call an update function yourself','computed(() => price * qty.value)','show'],['Read an input','input.value','v-model="email"','forms'],['Animate enter and leave','Classes and transitionend','<Transition enter-from-class="opacity-0">','motion'],['Send a message to the parent','dispatchEvent(new CustomEvent(…))',"emit('close')",'events']];
+$('#cheat').innerHTML=CH.map(([a,b,c,d])=>`<tr><td><b>${a}</b></td><td>${/^[A-Z]/.test(b)?b:`<code>${esc(b)}</code>`}</td><td><code>${esc(c)}</code></td><td><a href="#${d}">Lesson ${LESSONS.findIndex(l=>l.id===d)+1}</a></td></tr>`).join('');
+route(true);
+}
+</script>
+</body></html>
