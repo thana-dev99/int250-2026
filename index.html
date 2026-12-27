@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INT250 CSS Framework</title>
+<title>INT250 CSS Framework | SIT, KMUTT</title>
 <meta name="description" content="Practice websites for INT250 CSS Framework: the lesson review and Vue basics.">
+<link rel="icon" href="logo.png" sizes="180x180">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
 <style>
 * { box-sizing: border-box; }
@@ -22,12 +25,15 @@ main p { margin: 12px 0 24px; max-width: 42ch; }
 main b { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 main a:hover b { text-decoration-thickness: 4px; }
 a:focus-visible { outline: 4px solid #0d2b2c; outline-offset: -8px; }
+.school { display: block; width: min(100%, 440px); height: auto; margin-bottom: 32px; }
 footer { font-size: 16px; }
 footer p { margin: 0; }
+footer p + p { margin-top: 4px; }
 </style>
 </head>
 <body>
 <header>
+  <img class="school" src="kmutt-sit.png" width="3772" height="769" alt="KMUTT and SIT logos">
   <h1>INT250 CSS Framework</h1>
   <p>Two websites to practise with. Choose one to begin.</p>
 </header>
@@ -43,6 +49,11 @@ footer p { margin: 0; }
     <b>Open Vue basics</b>
   </a>
 </main>
-<footer><p>Your work is saved only in the browser you use.</p></footer>
+<footer>
+  <p><b>School of Information Technology, KMUTT</b></p>
+  <p>These websites are a resource only for INT250 CSS Framework, Bachelor of Science (Information Technology).</p>
+  <p>Instructor: Thanatat Wongabut</p>
+  <p>Your work is saved only in the browser you use.</p>
+</footer>
 </body>
 </html>
