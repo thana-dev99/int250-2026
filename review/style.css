@@ -183,3 +183,4 @@ footer{background:var(--dk);color:#c4e4e1;font-size:15px}footer p{margin:0;max-w
 /* School of Information Technology. The logo has dark text, so this band stays white in dark mode. */
 .credit{background:#fff;color:#0d2b2c;padding:28px max(5vw,16px);border-top:2px solid #c3dedc}.credit .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center}.credit img{width:min(100%,400px);height:auto;display:block}.credit .wrap>div{flex:1 1 300px}.credit p{margin:0;max-width:56ch}
 .top a:first-child{display:flex;align-items:center;gap:.3em}.top a:first-child img{flex:none;margin-right:4px}
+.school{background:#fff;color:#0d2b2c;padding:14px max(5vw,16px)}.school .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}.school img{width:min(100%,300px);height:auto;display:block}.school p{margin:0}
