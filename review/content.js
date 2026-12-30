@@ -1,5 +1,5 @@
 // The home page: the list of weeks and the kite shop in the first picture. Lessons are in the weeks folder.
-const COLORS = ['#ff9f87', '#7fd6f5', '#ffdc32', '#b9a5ff', '#ffb8d9', '#ffb545', '#9be37f', '', '#7fe0cf', '#ffa3a3', '#a8c5ff', '#f3d06b', '#e3a9f2', '#ff9a5c'];
+const COLORS = ['#ff9f87', '#7fd6f5', '#ffdc32', '#b9a5ff', '#ffb8d9', '#ffb545', '#9be37f', '', '#7fe0cf', '#ffa3a3', '#a8c5ff', '#f3d06b', '#e3a9f2', '#c5de62', '#ff9a5c'];
 const K = '#0d2b2c', W = '#fff';
 const r = (x, y, w, h, f = W, rx = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
 const tx = (s, x, y, z, f = K, w = 700) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" font-family="Barlow,sans-serif" fill="${f}">${s}</text>`;
@@ -18,10 +18,11 @@ const WEEKS = [
  [10, 'Forms, Inputs and UI States', 'Show hover, focus, disabled and error states clearly.', r(10,10,58,14)+r(14,15,22,4,K)+`<rect x="11" y="30" width="56" height="16" rx="2" fill="#fff" stroke="#c22d12" stroke-width="3"/>`+r(16,36,30,4,'#c22d12')],
  [11, 'Animation and Transition', 'Use motion to explain what the interface is doing.', `<circle cx="20" cy="38" r="8" fill="#fff" opacity=".45"/><circle cx="35" cy="25" r="8" fill="#fff" opacity=".7"/><circle cx="56" cy="20" r="10" fill="${K}"/>`],
  [12, 'Tailwind with JavaScript', 'Control menus, modals and tabs by mouse, touch and keyboard.', r(10,9,58,40,K,3)+r(20,17,38,24)+r(25,22,20,4,K)+r(39,32,14,5,'#ff5436')],
- [13, 'UX, Accessibility and Testing', 'Test with users and Lighthouse, then rank the problems.', [11,24,37].map((y,i)=>`<path d="M12 ${y+5}l4 4 8-9" fill="none" stroke="${K}" stroke-width="3.5"/>`+r(32,y+2,[34,26,30][i],6)).join('')],
- [14, 'Workshop', 'Build a page from a real brief within a time limit.', `<circle cx="39" cy="31" r="19" fill="#fff"/>`+r(36,5,6,8,K)+`<path d="M39 31V19M39 31l8 5" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`],
- [15, 'Term project presentation', 'Show your prototype on several devices and explain your choices.'],
- [16, 'Final', 'The whole course, mostly weeks 9 to 14.'],
+ [13, 'UX and Accessibility', 'Find and fix problems with structure, keyboard use, contrast and alt text.', r(9,16,60,26,W,5)+`<rect x="9" y="16" width="60" height="26" rx="5" fill="none" stroke="${K}" stroke-width="4"/>`+tx('Tab',22,35,18)],
+ [14, 'Usability Testing and Performance', 'Test with users and Lighthouse, make the page faster, then rank the problems.', [11,24,37].map((y,i)=>`<path d="M12 ${y+5}l4 4 8-9" fill="none" stroke="${K}" stroke-width="3.5"/>`+r(32,y+2,[34,26,30][i],6)).join('')],
+ [15, 'Workshop', 'Build a page from a real brief within a time limit.', `<circle cx="39" cy="31" r="19" fill="#fff"/>`+r(36,5,6,8,K)+`<path d="M39 31V19M39 31l8 5" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`],
+ [16, 'Term project presentation', 'Show your prototype on several devices and explain your choices.'],
+ [17, 'Final', 'The whole course, mostly weeks 9 to 15.'],
 ];
 
 const SHOP = `<header class="flex items-center justify-between px-6 py-4"><b class="text-xl">Sanam Kites</b><nav class="hidden gap-8 font-semibold md:flex"><a>Kites</a><a>Workshops</a><a>Visit us</a></nav><span class="rounded-md bg-stone-900 px-4 py-2 font-semibold text-white md:hidden">Menu</span></header>

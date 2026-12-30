@@ -104,7 +104,7 @@ const tabs = (host, list, cur) => host.innerHTML = list.map((t, i) => `<button d
 const later = (fn, ms = 180) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
 
 /* ---------- Home ---------- */
-const WEEK_NOS = Object.keys(LESSONS).map(Number), EXAM_ROWS = { 8: 'midterm', 16: 'final' };
+const WEEK_NOS = Object.keys(LESSONS).map(Number), EXAM_ROWS = { 8: 'midterm', 17: 'final' };
 const OPEN = EXAMS.filter(x => RELEASE.includes(x.id)); // RELEASE is in release.js
 const progress = n => {
   const L = LESSONS[n], ans = st.q || {}, right = L.questions.filter(q => ans[q.id] === q.ok).length, tried = L.questions.some(q => ans[q.id] !== undefined);
@@ -308,6 +308,14 @@ function route(first) {
 }
 function start(d) {
   if (d) st = d; else try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  // The course grew from 16 to 17 weeks. Work saved for the old weeks 13 and 14 no longer fits, so it is dropped once.
+  if (st.course !== 17) {
+    const old = k => /w1[34]-|w1[34][qdx]/.test(k);
+    for (const box of [st, st.q, st.made, st.shown, st.battle]) for (const k in box) if (old(k)) delete box[k];
+    for (const n of [13, 14]) for (const k of ['kites', 'at', 'hands']) delete st[k]?.[n];
+    if (st.final?.items.some(x => old(x.q || x.m))) delete st.final;
+    st.course = 17; save();
+  }
   addEventListener('hashchange', route); route(true); Object.values(exams).forEach(x => x.resume());
 }
 const hot = window.claude?.hot;

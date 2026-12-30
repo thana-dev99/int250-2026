@@ -5,9 +5,9 @@ const EXAMS = [
     lead: 'Answer random questions and build layouts from weeks 1 to 7 against the clock. At the end, you see which weeks to review again.',
     intro: 'Questions and layouts from weeks 1 to 7, against the clock.', real: 'the real midterm has a 1-hour written part and a 2-hour practical part, and its questions will differ',
     kinds: { short: { name: 'Short practice', minutes: 20, questions: [10, 0], layouts: [1, 0] }, long: { name: 'Long practice', minutes: 60, questions: [21, 0], layouts: [3, 0] } } },
-  { id: 'final', store: 'final', key: 'final-', name: 'Final practice', weeks: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14], focus: [9, 10, 11, 12, 13, 14],
-    lead: 'The whole course, with most questions from weeks 9 to 14. It works like the midterm practice.',
-    intro: 'Questions and layouts from the whole course, mostly from weeks 9 to 14, against the clock.', real: 'the real final has a written part and a practical part, and its questions will differ',
+  { id: 'final', store: 'final', key: 'final-', name: 'Final practice', weeks: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15], focus: [9, 10, 11, 12, 13, 14, 15],
+    lead: 'The whole course, with most questions from weeks 9 to 15. It works like the midterm practice.',
+    intro: 'Questions and layouts from the whole course, mostly from weeks 9 to 15, against the clock.', real: 'the real final has a written part and a practical part, and its questions will differ',
     kinds: { short: { name: 'Short practice', minutes: 20, questions: [7, 3], layouts: [1, 0] }, long: { name: 'Long practice', minutes: 60, questions: [14, 7], layouts: [2, 1] } } },
 ];
 function Exam(X, { st, save, asked, explain, pointLinks, Match, grade }) {

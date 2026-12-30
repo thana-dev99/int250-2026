@@ -117,7 +117,7 @@ footer{background:var(--dk);color:#c4e4e1;font-size:15px}footer p{margin:0;max-w
 .weeks em{display:block;margin-top:5px;font-style:normal;font-weight:600;font-size:16px}
 .plan .half{align-items:start}.plan .btn{background:var(--dk);border-color:var(--dk);color:#fff}
 
-/* ---------- Pictures in weeks 9 to 14 ---------- */
+/* ---------- Pictures in weeks 9 to 15 ---------- */
 .demo-b{display:inline-block;border-radius:8px;padding:9px 18px;font-weight:600}.lift{background:#0f766e;color:#fff;transition:transform .2s,background .2s}.lift:hover,.lift:active{transform:translateY(-4px);background:#115e59}
 .demo-t{padding:10px 16px}.demo-t.on{font-weight:700;border-bottom:4px solid var(--hot)}
 .facts{margin:0;border-top:2px solid var(--line)}.facts dt{font-weight:700;padding-top:12px}.facts dd{margin:0;padding-bottom:12px;border-bottom:2px solid var(--line)}
