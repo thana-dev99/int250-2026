@@ -79,6 +79,7 @@ button.main{background:var(--go);border-color:var(--dk);color:var(--dk);box-shad
 .note{margin:14px 0 0}.code{background:#181029;color:#dce7ee;padding:16px;border-radius:10px;font-size:14px;line-height:1.6;overflow-x:auto;margin:0}
 .cb{position:relative;margin:0 0 20px;max-width:860px}.cb button{position:absolute;top:6px;right:6px;background:var(--dk);color:#fff;border-color:#75649a}.cb .code{padding-right:92px}
 .trap{margin-top:28px}.trap h3{margin-bottom:8px}
+.refs{margin-top:28px;font-size:15px}.refs h3{margin-bottom:8px}.refs ul{margin:0;padding-left:20px}.refs li{padding:3px 0}.refs p{margin:6px 0 0;color:var(--soft)}
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:20px}.pager a{font-weight:600;padding:10px 0}
 .steps{padding-left:22px}.steps>li{margin-bottom:10px}.steps h3{margin-bottom:8px}
 table{border-collapse:collapse;width:100%;margin:18px 0}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px}
@@ -129,6 +130,7 @@ footer{background:var(--dk);color:#ded2f2;font-size:14px}footer p{margin:0;max-w
   <li><b>Vite refuses to start:</b> run <code>node -v</code>. You need Node.js 20.19 or later in the 20 series, or 22.12 or later.</li>
   <li><b>Tailwind classes do nothing:</b> check that <code>tailwindcss()</code> is in <code>vite.config.js</code>, then restart the dev server.</li>
   <li><b>The deployed page is blank:</b> check that <code>base: './'</code> is in <code>vite.config.js</code>, then build again.</li></ul></div>
+ <div id="setupsrc"></div>
  <div class="pager"><a href="#project">Back to lesson 10</a><a href="#cheatsheet">Cheat sheet</a></div>
 </div></div></section>
 <section id="cheatsheet" style="--c:#c3e15a" hidden><div class="head band"><div class="wrap"><div class="txt"><h2>Cheat sheet</h2><p>Everything these lessons use, next to the HTML or JavaScript you already know.</p></div><span data-cup="#c3e15a" data-m="wow"></span></div></div><div class="band"><div class="wrap">
@@ -428,6 +430,22 @@ const LESSONS=[
  more:'Next steps for your own version: a remove button, an empty-cart message, a grid with <code>sm:grid-cols-2</code>, dark mode with <code>dark:</code>, and a transition on the total.'}
 ];
 
+/* ---------- Sources ---------- */
+/* Every page here was opened and compared with the lesson on the date in CHECKED. */
+const CHECKED='1 January 2027',SOURCES={
+sfc:[["Vue.js guide: Single-File Components", "https://vuejs.org/guide/scaling-up/sfc"], ["Vue.js guide: Template Syntax", "https://vuejs.org/guide/essentials/template-syntax"]],
+ref:[["Vue.js guide: Reactivity Fundamentals", "https://vuejs.org/guide/essentials/reactivity-fundamentals"], ["Vue.js guide: Event Handling", "https://vuejs.org/guide/essentials/event-handling"]],
+binding:[["Vue.js guide: Class and Style Bindings", "https://vuejs.org/guide/essentials/class-and-style"], ["Vue.js guide: Template Syntax", "https://vuejs.org/guide/essentials/template-syntax"], ["Tailwind CSS docs: Detecting classes in source files", "https://tailwindcss.com/docs/detecting-classes-in-source-files"]],
+props:[["Vue.js guide: Props", "https://vuejs.org/guide/components/props"], ["Vue.js guide: Components Basics", "https://vuejs.org/guide/essentials/component-basics"]],
+list:[["Vue.js guide: List Rendering", "https://vuejs.org/guide/essentials/list"], ["Vue.js guide: Computed Properties", "https://vuejs.org/guide/essentials/computed"]],
+show:[["Vue.js guide: Computed Properties", "https://vuejs.org/guide/essentials/computed"], ["Vue.js guide: Conditional Rendering", "https://vuejs.org/guide/essentials/conditional"]],
+forms:[["Vue.js guide: Form Input Bindings", "https://vuejs.org/guide/essentials/forms"], ["Vue.js guide: Event Handling", "https://vuejs.org/guide/essentials/event-handling"], ["GOV.UK Design System: Recover from validation errors", "https://design-system.service.gov.uk/patterns/validation"], ["MDN: Client-side form validation", "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"]],
+motion:[["Vue.js guide: Transition", "https://vuejs.org/guide/built-ins/transition"], ["Vue.js guide: TransitionGroup", "https://vuejs.org/guide/built-ins/transition-group"], ["Tailwind CSS docs: Supporting reduced motion", "https://tailwindcss.com/docs/transition-property"], ["Nielsen Norman Group: Animation duration (Laubheimer, 2020)", "https://www.nngroup.com/articles/animation-duration/"]],
+events:[["Vue.js guide: Component Events", "https://vuejs.org/guide/components/events"], ["Vue.js guide: Slots", "https://vuejs.org/guide/components/slots"], ["W3C ARIA Authoring Practices Guide: Modal dialog example", "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/"], ["MDN: The dialog element", "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"]],
+project:[["Vue.js guide: Props", "https://vuejs.org/guide/components/props"], ["Vue.js guide: Component Events", "https://vuejs.org/guide/components/events"], ["Vue.js guide: Computed Properties", "https://vuejs.org/guide/essentials/computed"]],
+setup:[["Vite: Getting started", "https://vite.dev/guide/"], ["Vite: Building for production (relative base)", "https://vite.dev/guide/build"], ["Tailwind CSS docs: Installing with Vite", "https://tailwindcss.com/docs/installation"], ["GitHub Docs: Publishing source for GitHub Pages", "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"]]};
+const sources=id=>`<div class="refs"><h3>Sources</h3><ul>${SOURCES[id].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul><p>Checked ${CHECKED}.</p></div>`;
+
 /* ---------- Saved work ---------- */
 const KEY='vue-basics-1';let st={edits:{},done:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.edits&&x.done)st=x}catch{}
@@ -485,6 +503,7 @@ function lesson(l){
   <div class="view"><h3>Preview</h3><div class="out" id="out">Loading the Vue compiler. This takes a few seconds the first time.</div><pre class="err" id="err" role="alert"></pre></div></div>
   <div class="task"><span id="pal" style="display:contents"></span><div><h3>Your turn</h3><p>${l.task}</p><div class="btns"><button class="main" id="check">Check my answer</button><button id="hintb" aria-expanded="false">Show a hint</button><button id="solb">Load the solution</button></div><p class="res" id="res" role="status"></p><p class="note" id="hint" hidden>${l.hint}</p></div></div>
   <div class="trap"><h3>Watch out</h3><p>${l.trap}</p>${l.more?`<p>${l.more}</p>`:''}</div>
+  ${sources(l.id)}
   <div class="pager">${pv?`<a href="#${pv.id}">Back: ${pv.t}</a>`:'<a href="#home">Back to overview</a>'}${i===4?'<a href="#setup">Create a real project</a>':''}${nx?`<a href="#${nx.id}">Next: ${nx.t}</a>`:'<a href="#setup">Next: Create a real project</a>'}</div>`;
   const ta=$('#code'),pre=$('.ed pre'),out=$('#out'),err=$('#err'),res=$('#res');
   const feel=(m,k='')=>{$('#pal').innerHTML=cup(COL[i],m,'dots',k)};feel(st.done[l.id]?'happy':'sleepy');
@@ -541,6 +560,7 @@ $$('[data-cup]').forEach(e=>{e.style.display='contents';e.innerHTML=cup(e.datase
 $('#crowd').innerHTML=COL.map((c,i)=>cup(c,['happy','wow','happy','sleepy'][i%4],['dots','stripes','plain'][i%3])).join('');
 
 /* ---------- Setup and cheat sheet ---------- */
+$('#setupsrc').innerHTML=sources('setup');
 const STEPS=[['Create the project','npm create vite@latest my-shop -- --template vue\ncd my-shop\nnpm install\nnpm install tailwindcss @tailwindcss/vite','If Vite offers to install and start for you, choose No, then type the remaining lines yourself.'],
 ['Replace vite.config.js',"import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport tailwindcss from '@tailwindcss/vite'\n\nexport default defineConfig({\n  base: './',\n  plugins: [vue(), tailwindcss()]\n})",'The line <code>base: \'./\'</code> lets the finished site work inside a GitHub Pages folder.'],
 ['Replace everything in src/style.css','@import "tailwindcss";','<code>src/main.js</code> already imports this file. Add your <code>@theme</code> tokens below this line, as in week 2.'],

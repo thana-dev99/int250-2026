@@ -3,6 +3,8 @@
 // A lesson has:
 //   intro      what the student can do afterwards
 //   points     key points: [id, title, text, side], where side is code or a picture
+//              refs lists its sources as [name, address]. Add one only after you have opened it
+//              and compared it with the text. A point that is only advice has none
 //   labs       pages with a mistake to fix
 //   matches    layouts to copy, checked at each screen in `screens`
 //   questions  review questions; ok is the index of the right option
